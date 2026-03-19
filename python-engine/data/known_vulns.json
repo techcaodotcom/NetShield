@@ -1,0 +1,94 @@
+{
+    "vulnerabilities": [
+        {
+            "service": "FTP",
+            "versions": ["vsftpd 2.3.4", "ProFTPD 1.3.3", "ProFTPD 1.3.5"],
+            "title": "FTP Server - Known Vulnerable Version",
+            "description": "This FTP server version has known security vulnerabilities that could allow unauthorized access.",
+            "severity": "high",
+            "cve_id": "CVE-2011-2523",
+            "recommendation": "Update FTP server to latest version or switch to SFTP."
+        },
+        {
+            "service": "SSH",
+            "versions": ["OpenSSH_6", "OpenSSH_5", "OpenSSH_4", "OpenSSH_7.0", "OpenSSH_7.1"],
+            "title": "SSH Server - Outdated Version",
+            "description": "Older SSH versions may be susceptible to various attacks including user enumeration.",
+            "severity": "medium",
+            "cve_id": "CVE-2016-6210",
+            "recommendation": "Update OpenSSH to version 8.0 or later."
+        },
+        {
+            "service": "Telnet",
+            "versions": ["*"],
+            "title": "Telnet Service Detected",
+            "description": "Telnet transmits all data including credentials in plaintext. This is a significant security risk.",
+            "severity": "critical",
+            "cve_id": null,
+            "recommendation": "Disable Telnet and use SSH for remote access instead."
+        },
+        {
+            "service": "HTTP",
+            "versions": ["Apache/2.2", "Apache/2.4.29", "Apache/2.4.38", "nginx/1.14", "nginx/1.10"],
+            "title": "Web Server - Outdated Version",
+            "description": "Running an outdated web server version that may contain unpatched vulnerabilities.",
+            "severity": "medium",
+            "cve_id": null,
+            "recommendation": "Update web server to the latest stable version."
+        },
+        {
+            "service": "SMB",
+            "versions": ["*"],
+            "title": "SMB Service Exposed",
+            "description": "SMB service is accessible. If not properly configured, it can be exploited for lateral movement.",
+            "severity": "high",
+            "cve_id": "CVE-2017-0144",
+            "recommendation": "Restrict SMB access to trusted networks only. Ensure patches for EternalBlue are applied."
+        },
+        {
+            "service": "MySQL",
+            "versions": ["5.5", "5.6", "5.1", "5.0"],
+            "title": "MySQL - Outdated Version Detected",
+            "description": "Older MySQL versions have known authentication bypass and privilege escalation vulnerabilities.",
+            "severity": "high",
+            "cve_id": "CVE-2012-2122",
+            "recommendation": "Update MySQL to version 8.0 or later."
+        },
+        {
+            "service": "RDP",
+            "versions": ["*"],
+            "title": "Remote Desktop Protocol Exposed",
+            "description": "RDP exposed to network. Vulnerable to brute force attacks and BlueKeep if unpatched.",
+            "severity": "high",
+            "cve_id": "CVE-2019-0708",
+            "recommendation": "Use VPN for RDP access. Enable NLA and apply all security patches."
+        },
+        {
+            "service": "Redis",
+            "versions": ["*"],
+            "title": "Redis Service Exposed",
+            "description": "Redis without authentication can allow remote code execution and data theft.",
+            "severity": "critical",
+            "cve_id": null,
+            "recommendation": "Enable Redis AUTH, bind to localhost, and use firewall rules."
+        },
+        {
+            "service": "MongoDB",
+            "versions": ["*"],
+            "title": "MongoDB Exposed Without Auth",
+            "description": "MongoDB accessible on network may lack authentication, exposing all databases.",
+            "severity": "critical",
+            "cve_id": null,
+            "recommendation": "Enable MongoDB authentication and bind to localhost."
+        },
+        {
+            "service": "VNC",
+            "versions": ["*"],
+            "title": "VNC Service Detected",
+            "description": "VNC provides remote desktop access. Weak or no authentication is common.",
+            "severity": "medium",
+            "cve_id": null,
+            "recommendation": "Use strong VNC passwords and tunnel through SSH or VPN."
+        }
+    ]
+}

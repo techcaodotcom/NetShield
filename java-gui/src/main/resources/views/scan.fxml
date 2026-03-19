@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.netshield.controllers.ScanController"
+      spacing="15">
+
+    <!-- Input section -->
+    <VBox styleClass="section-box" spacing="10">
+        <Label text="Scan Target" styleClass="section-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="targetField" promptText="IP address or hostname (e.g. 127.0.0.1)"
+                       prefWidth="280" styleClass="input-field"/>
+            <Label text="Ports:"/>
+            <TextField fx:id="portStartField" text="1" prefWidth="70" styleClass="input-field"/>
+            <Label text="-"/>
+            <TextField fx:id="portEndField" text="1024" prefWidth="70" styleClass="input-field"/>
+            <Button fx:id="scanButton" text="Scan" onAction="#startScan" styleClass="btn-primary"/>
+        </HBox>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+            <Label fx:id="scanInfoLabel" text="" styleClass="scan-info"/>
+            <ProgressBar fx:id="progressBar" visible="false" prefWidth="200"/>
+        </HBox>
+    </VBox>
+
+    <!-- Results table -->
+    <VBox VBox.vgrow="ALWAYS" styleClass="section-box" spacing="5">
+        <Label text="Scan Results" styleClass="section-title"/>
+        <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colPort" text="Port" prefWidth="80"/>
+                <TableColumn fx:id="colProtocol" text="Protocol" prefWidth="80"/>
+                <TableColumn fx:id="colService" text="Service" prefWidth="150"/>
+                <TableColumn fx:id="colVersion" text="Version" prefWidth="200"/>
+                <TableColumn fx:id="colRisk" text="Risk" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

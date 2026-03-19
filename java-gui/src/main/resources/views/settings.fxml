@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.netshield.controllers.SettingsController"
+      spacing="20">
+
+    <!-- API Settings -->
+    <VBox styleClass="section-box" spacing="10">
+        <Label text="API Connection" styleClass="section-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Engine URL:" prefWidth="100"/>
+            <TextField fx:id="apiUrlField" prefWidth="300" styleClass="input-field"/>
+            <Button text="Test" onAction="#testApiConnection" styleClass="btn-secondary"/>
+            <Label fx:id="apiStatusLabel" text="" prefWidth="100"/>
+        </HBox>
+    </VBox>
+
+    <!-- Database Settings -->
+    <VBox styleClass="section-box" spacing="10">
+        <Label text="Database Connection" styleClass="section-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="MySQL (XAMPP):" prefWidth="100"/>
+            <Label text="localhost:3306/netshield"/>
+            <Button text="Test" onAction="#testDbConnection" styleClass="btn-secondary"/>
+            <Label fx:id="dbStatusLabel" text="" prefWidth="100"/>
+        </HBox>
+    </VBox>
+
+    <!-- Default Port Range -->
+    <VBox styleClass="section-box" spacing="10">
+        <Label text="Default Scan Settings" styleClass="section-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Port Range:" prefWidth="100"/>
+            <TextField fx:id="defaultPortStartField" prefWidth="80" styleClass="input-field"/>
+            <Label text="to"/>
+            <TextField fx:id="defaultPortEndField" prefWidth="80" styleClass="input-field"/>
+        </HBox>
+    </VBox>
+
+    <!-- Theme -->
+    <VBox styleClass="section-box" spacing="10">
+        <Label text="Appearance" styleClass="section-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Theme:" prefWidth="100"/>
+            <ToggleButton fx:id="themeToggle" text="Light Mode" onAction="#toggleTheme" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+
+    <!-- Save -->
+    <HBox spacing="10">
+        <Button text="Save Settings" onAction="#saveSettings" styleClass="btn-primary"/>
+        <Label fx:id="saveStatusLabel" text=""/>
+    </HBox>
+</VBox>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.netshield.controllers.DashboardController"
+      spacing="15">
+
+    <!-- Status bar -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label fx:id="statusLabel" text="Loading..." styleClass="status-label"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh" onAction="#refreshDashboard" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- Summary cards row -->
+    <HBox spacing="15">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Scans" styleClass="card-label"/>
+            <Label fx:id="totalScansLabel" text="--" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Open Ports" styleClass="card-label"/>
+            <Label fx:id="openPortsLabel" text="--" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Vulnerabilities" styleClass="card-label"/>
+            <Label fx:id="vulnsLabel" text="--" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Reports" styleClass="card-label"/>
+            <Label fx:id="reportsLabel" text="--" styleClass="card-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- Severity breakdown -->
+    <VBox styleClass="section-box" spacing="8">
+        <Label text="Vulnerability Severity" styleClass="section-title"/>
+        <HBox spacing="20">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Label text="Critical:" styleClass="sev-critical"/>
+                <Label fx:id="criticalLabel" text="0" styleClass="sev-critical"/>
+            </HBox>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Label text="High:" styleClass="sev-high"/>
+                <Label fx:id="highLabel" text="0" styleClass="sev-high"/>
+            </HBox>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Label text="Medium:" styleClass="sev-medium"/>
+                <Label fx:id="mediumLabel" text="0" styleClass="sev-medium"/>
+            </HBox>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Label text="Low:" styleClass="sev-low"/>
+                <Label fx:id="lowLabel" text="0" styleClass="sev-low"/>
+            </HBox>
+        </HBox>
+    </VBox>
+
+    <!-- Recent activity -->
+    <VBox styleClass="section-box" spacing="8" VBox.vgrow="ALWAYS">
+        <Label text="Recent Scans" styleClass="section-title"/>
+        <VBox fx:id="recentActivity" spacing="5">
+            <Label text="No scans yet" styleClass="activity-item"/>
+        </VBox>
+    </VBox>
+</VBox>

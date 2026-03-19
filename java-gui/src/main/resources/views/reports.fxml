@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.netshield.controllers.ReportsController"
+      spacing="15">
+
+    <!-- Actions -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button fx:id="generateButton" text="Generate Report" onAction="#generateReport" styleClass="btn-primary"/>
+        <Button text="Refresh" onAction="#refreshReports" styleClass="btn-secondary"/>
+        <Button text="Export .txt" onAction="#exportReport" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" text="" styleClass="status-label"/>
+    </HBox>
+
+    <!-- Reports table -->
+    <TableView fx:id="reportsTable" prefHeight="250">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTitle" text="Title" prefWidth="280"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="120"/>
+            <TableColumn fx:id="colIssues" text="Issues" prefWidth="70"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <!-- Report detail -->
+    <VBox styleClass="section-box" spacing="5" VBox.vgrow="ALWAYS">
+        <Label text="Report Detail" styleClass="section-title"/>
+        <TextArea fx:id="reportDetail" editable="false" wrapText="true"
+                  VBox.vgrow="ALWAYS" styleClass="code-output"/>
+    </VBox>
+</VBox>
